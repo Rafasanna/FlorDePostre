@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Minus, Plus, Send, Sparkle, Trash2, X } from "lucide-react";
+import { formatCakeFillingsList } from "../data/tortasData.js";
 import { getDisplayImageUrl, getPrimaryProductImage } from "../utils/productImages.js";
 
 function CartDrawer({
@@ -48,7 +49,7 @@ function CartDrawer({
         {item.configuracion.fillingsCount && <div>• Cantidad de rellenos: {item.configuracion.fillingsCount}</div>}
         {item.configuracion.rellenos && item.configuracion.rellenos.length > 0 && (
           <div>
-            • Rellenos: {item.configuracion.rellenos.map(r => `${r.nombre}${r.precioTexto ? `: ${r.precioTexto}` : ""}`).join(', ')}
+            • Rellenos: {formatCakeFillingsList(item.configuracion.rellenos)}
           </div>
         )}
         {item.configuracion.rellenoExtras && item.configuracion.rellenoExtras.length > 0 && (

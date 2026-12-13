@@ -197,3 +197,22 @@ export const enrichCakeFilling = (relleno, formatPrice) => ({
   precioCalculado: getCakeFillingPrice(relleno),
   precioTexto: getCakeFillingDisplay(relleno, formatPrice)
 });
+
+// Groups repeated fillings for display: "Dulce de leche ×2, Nutella".
+export const formatCakeFillingsList = (fillings = [], separator = ", ", showPrice = true) => {
+  const groups = [];
+  for (const filling of Array.isArray(fillings) ? fillings : []) {
+    if (!filling) continue;
+    const key = filling.id || filling.nombre;
+    const existing = groups.find((group) => group.key === key);
+    if (existing) existing.count += 1;
+    else groups.push({ key, filling, count: 1 });
+  }
+  return groups
+    .map(({ filling, count }) => {
+      const quantity = count > 1 ? ` ×${count}` : "";
+      const price = showPrice && filling.precioTexto ? ` (${filling.precioTexto})` : "";
+      return `${filling.nombre}${quantity}${price}`;
+    })
+    .join(separator);
+};

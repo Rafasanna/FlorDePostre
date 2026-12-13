@@ -61,6 +61,12 @@ function CakeSummary({
   const sizePrice = getCakeSizePrice(safeConfig.cobertura, size, cakeRules?.cakePriceOptions);
   const cakeBasePrice = Number.isFinite(sizePrice?.price) ? sizePrice.price : 0;
   const extrasList = getExtras(selectedExtras).map((extra) => enrichCakeExtra(extra, cakeBasePrice, formatPrice, cakeRules?.extraRules));
+  const groupedRellenos = rellenosList.reduce((groups, relleno) => {
+    const existing = groups.find((group) => group.relleno.id === relleno.id);
+    if (existing) existing.count += 1;
+    else groups.push({ relleno, count: 1 });
+    return groups;
+  }, []);
   const requiredFillings = cakeOption?.fillings || 0;
   const hasValidFillings = requiredFillings > 0 && rellenosList.length === requiredFillings;
   const rellenosTotal = rellenosList.reduce((sum, relleno) => sum + (Number.isFinite(relleno.precioCalculado) ? relleno.precioCalculado : 0), 0);
@@ -141,9 +147,9 @@ function CakeSummary({
               <div className="summary-row column">
                 <span className="summary-label">Rellenos</span>
                 <ul>
-                  {rellenosList.map(r => (
+                  {groupedRellenos.map(({ relleno: r, count }) => (
                     <li key={r.id}>
-                      {r.nombre}{r.precioTexto ? `: ${r.precioTexto}` : ""}
+                      {r.nombre}{count > 1 ? ` ×${count}` : ""}{r.precioTexto ? `: ${r.precioTexto}` : ""}
                     </li>
                   ))}
                 </ul>

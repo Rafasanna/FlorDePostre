@@ -4373,3 +4373,62 @@ body::before { display: none; }
   .product-footer button:hover { transform: none; }
   .cart-count, .mobile-cart-count { animation: none; }
 }
+
+/* Cake fillings: the same filling can be chosen more than once */
+.filling-counter {
+  margin: -4px 0 12px;
+  color: var(--cocoa-soft);
+  font-size: 0.86rem;
+}
+
+.filling-option {
+  min-height: 52px;
+}
+
+.filling-option .cake-extra-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.filling-option.is-disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.filling-option:focus-visible {
+  outline: 2px solid var(--rose-500);
+  outline-offset: 2px;
+}
+
+.filling-stepper {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  cursor: default;
+}
+
+.filling-stepper button {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-rose-old) 70%, transparent);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--cocoa);
+  cursor: pointer;
+}
+
+.filling-stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.filling-stepper span {
+  min-width: 26px;
+  font-weight: 700;
+  text-align: center;
+}

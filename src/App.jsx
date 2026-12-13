@@ -6,7 +6,7 @@ import { WHATSAPP_URL } from "./config.js";
 import { campaigns } from "./data/campaigns.js";
 import { dailyProducts } from "./data/dailyProducts.js";
 import { postresBase } from "./data/postresData.js";
-import { cakePriceOptions, coberturas, enrichCakeExtra, enrichCakeFilling, getCakeExtraRule, getCakeSizePrice, rellenos, tortaExtras, tortaSizes } from "./data/tortasData.js";
+import { cakePriceOptions, coberturas, enrichCakeExtra, enrichCakeFilling, formatCakeFillingsList, getCakeExtraRule, getCakeSizePrice, rellenos, tortaExtras, tortaSizes } from "./data/tortasData.js";
 import {
   usesNeonCatalog,
   fetchCakeRulesFromCatalog,
@@ -35,6 +35,8 @@ import CateringSection from "./components/CateringSection.jsx";
 import BreakfastSection from "./components/BreakfastSection.jsx";
 import { breakfastPriceOf } from "../shared/settings.js";
 import AboutSection from "./components/AboutSection.jsx";
+import ChristmasBanner from "./components/ChristmasBanner.jsx";
+import FlorDeClubBanner from "./components/FlorDeClubBanner.jsx";
 import CartDrawer from "./components/CartDrawer.jsx";
 import Footer from "./components/Footer.jsx";
 import ProductSearchModal from "./components/ProductSearchModal.jsx";
@@ -593,7 +595,7 @@ function App() {
         if (c.coberturaName) detail += `  • Cobertura: ${c.coberturaName}\n`;
         if (c.fillingsCount) detail += `  • Cantidad de rellenos: ${c.fillingsCount}\n`;
         if (c.rellenos && c.rellenos.length > 0) {
-          detail += `  • Rellenos: ${c.rellenos.map(r => `${r.nombre}${r.precioTexto ? ` (${r.precioTexto})` : ""}`).join(', ')}\n`;
+          detail += `  • Rellenos: ${formatCakeFillingsList(c.rellenos)}\n`;
         }
         if (c.rellenoExtras && c.rellenoExtras.length > 0) {
           detail += `  • Extras: ${c.rellenoExtras.map(extra => `${extra.nombre}${extra.precioTexto ? ` (${extra.precioTexto})` : ""}`).join(', ')}\n`;
@@ -719,6 +721,7 @@ function App() {
             element={
               <>
                 <Hero />
+                <ChristmasBanner onOpenMenu={homeCampaign ? goToCampaignSpecial : goToMenu} />
                 <DailyMenuSection
                   cart={dailyCartState}
                   addToCart={handleDailyAddToCart}
@@ -730,6 +733,7 @@ function App() {
                   isUsingSheetProducts={isUsingSheetProducts}
                   sheetsNotice={sheetsNotice}
                 />
+                <FlorDeClubBanner />
               </>
             }
           />

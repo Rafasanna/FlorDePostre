@@ -1,6 +1,7 @@
 import { Minus, Plus, Send, Sparkle, Trash2 } from "lucide-react";
 import BackLink from "../components/BackLink.jsx";
 import { getDisplayImageUrl, getPrimaryProductImage } from "../utils/productImages.js";
+import { formatCakeFillingsList } from "../data/tortasData.js";
 
 function CartPage({
   items,
@@ -24,7 +25,7 @@ function CartPage({
         {item.configuracion.fillingsCount && <div>Cantidad de rellenos: {item.configuracion.fillingsCount}</div>}
         {item.configuracion.rellenos?.length > 0 && (
           <div>
-            Rellenos: {item.configuracion.rellenos.map((relleno) => `${relleno.nombre}${relleno.precioTexto ? `: ${relleno.precioTexto}` : ""}`).join(", ")}
+            Rellenos: {formatCakeFillingsList(item.configuracion.rellenos)}
           </div>
         )}
         {item.configuracion.rellenoExtras?.length > 0 && (

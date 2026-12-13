@@ -1,0 +1,348 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Berkshire+Swash&display=swap");
+
+/* ==========================================================
+   Banners de temporada: Navidad (arriba del menú) y Flor de Club (abajo del menú)
+   Para apagar: CHRISTMAS_SEASON / FLOR_DE_CLUB en src/config.js
+   ========================================================== */
+
+:root {
+  --xmas-rose: #f3dcdc;
+  --xmas-paper: #fbfaf3;
+  --xmas-wine: #7d2a35;
+  --club-stripe: #f3e1e2;
+  --club-cream: #fdfaf2;
+  --club-line: #cf9ea6;
+  --club-red: #9b3138;
+  --club-muted: #93636c;
+}
+
+/* ---------- Navidad ---------- */
+
+.xmas-banner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px) clamp(18px, 4vw, 24px) 0;
+}
+
+.xmas-banner__card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 380px;
+  padding: clamp(64px, 8vw, 96px) 0;
+  border-radius: 24px;
+  background: var(--xmas-rose);
+  color: var(--xmas-wine);
+  box-shadow: var(--shadow-soft);
+}
+
+.xmas-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--xmas-wine);
+  opacity: 0.55;
+}
+
+.xmas-banner__paper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 46px clamp(22px, 6vw, 80px) 50px;
+  background: var(--xmas-paper);
+  box-shadow: 0 10px 24px rgba(125, 42, 53, 0.12);
+  text-align: center;
+  animation: xmas-paper-in 700ms ease-out both;
+}
+
+.xmas-banner__eyebrow {
+  margin: 0 0 8px;
+  color: color-mix(in srgb, var(--xmas-wine) 75%, white);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.xmas-banner__title {
+  margin: 0;
+  color: var(--xmas-wine);
+  font-family: "Berkshire Swash", var(--font-serif);
+  font-size: clamp(2.3rem, 5.6vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.xmas-banner__text {
+  max-width: 560px;
+  margin: 14px auto 0;
+  color: var(--xmas-wine);
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: 1.6;
+}
+
+.xmas-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 22px;
+  margin-top: 22px;
+}
+
+.xmas-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 26px;
+  border-radius: var(--radius-pill);
+  background: var(--xmas-wine);
+  color: var(--xmas-paper);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.xmas-banner__cta:hover {
+  background: #651f2a;
+  transform: translateY(-1px);
+}
+
+.xmas-banner__link {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--xmas-wine);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.xmas-banner__note {
+  margin: 14px 0 0;
+  color: color-mix(in srgb, var(--xmas-wine) 70%, white);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+@keyframes xmas-paper-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Flor de Club ---------- */
+
+.club-banner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 72px) clamp(18px, 4vw, 24px);
+}
+
+.club-banner__card {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.42fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: 24px;
+  background: repeating-linear-gradient(90deg, var(--club-stripe) 0 46px, var(--club-cream) 46px 92px);
+  box-shadow: var(--shadow-soft);
+}
+
+.club-banner__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 14;
+  max-height: 520px;
+  width: 100%;
+  border: 6px solid var(--club-cream);
+  border-radius: 20px;
+  background: var(--club-stripe);
+  box-shadow: 0 16px 34px rgba(155, 49, 56, 0.14);
+}
+
+.club-banner__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.club-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(90deg, var(--club-stripe) 0 34px, var(--club-cream) 34px 68px);
+}
+
+.club-poster__frame {
+  position: absolute;
+  width: 92%;
+  height: auto;
+}
+
+.club-poster__name {
+  position: relative;
+  display: grid;
+  margin: 0;
+  color: var(--club-red);
+  font-family: "Bodoni Moda", var(--font-serif);
+  font-weight: 500;
+  line-height: 0.95;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.club-poster__name span:first-child {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  letter-spacing: 0.02em;
+}
+
+.club-poster__name span:last-child {
+  font-size: clamp(2rem, 4.4vw, 2.8rem);
+  letter-spacing: 0.18em;
+}
+
+.club-banner__panel {
+  padding: clamp(26px, 4vw, 44px);
+  border: 1.5px solid var(--club-line);
+  border-radius: 22px;
+  background: var(--club-cream);
+  text-align: center;
+}
+
+.club-banner__eyebrow {
+  margin: 0 0 6px;
+  color: var(--club-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.club-banner__title {
+  margin: 0;
+  color: var(--club-red);
+  font-family: "Bodoni Moda", var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.club-banner__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0 14px;
+}
+
+.club-banner__divider span {
+  width: 56px;
+  height: 1px;
+  background: var(--club-line);
+}
+
+.club-banner__divider svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--club-line);
+}
+
+.club-banner__lead {
+  margin: 0;
+  color: var(--club-red);
+  font-family: "Bodoni Moda", var(--font-serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  text-transform: uppercase;
+}
+
+.club-banner__steps {
+  display: grid;
+  gap: 10px;
+  max-width: 460px;
+  margin: 18px auto 0;
+  padding: 0;
+  color: var(--club-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.club-banner__steps strong {
+  color: var(--club-red);
+}
+
+.club-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 22px;
+  padding: 0 26px;
+  border-radius: var(--radius-pill);
+  background: var(--club-red);
+  color: var(--club-cream);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.club-banner__cta:hover {
+  background: #7f262d;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .xmas-banner__card {
+    min-height: 0;
+    padding: 64px 0;
+    border-radius: 20px;
+  }
+
+  .xmas-pattern {
+    opacity: 0.5;
+  }
+
+  .xmas-banner__paper {
+    padding: 36px 22px 40px;
+  }
+
+  .xmas-banner__cta,
+  .club-banner__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .club-banner__card {
+    grid-template-columns: 1fr;
+    background: repeating-linear-gradient(90deg, var(--club-stripe) 0 30px, var(--club-cream) 30px 60px);
+  }
+
+  .club-banner__media {
+    aspect-ratio: 4 / 5;
+    max-height: 420px;
+  }
+
+  .club-banner__steps {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-banner__paper {
+    animation: none;
+  }
+}

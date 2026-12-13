@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, useLocation } from "react-router-dom";
 import App from "./App.jsx";
 import "./styles.css";
+import "./seasonal.css";
 
 const AdminApp = lazy(() => import("./admin/AdminApp.jsx"));
 function Root() {

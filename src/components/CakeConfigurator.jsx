@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { X, ArrowRight } from "lucide-react";
+import { X, ArrowRight, Minus, Plus } from "lucide-react";
 import {
   cakePriceOptions,
   coberturas as fallbackCoberturas,
@@ -159,18 +159,26 @@ function CakeConfigurator({
     handleDateChange(day.value);
   };
 
-  const toggleRelleno = (id) => {
-    setConfig(prev => {
-      const isSelected = prev.rellenosSeleccionados.includes(id);
-      if (isSelected) {
-        return { ...prev, rellenosSeleccionados: prev.rellenosSeleccionados.filter(r => r !== id) };
-      }
+  // A filling can be chosen more than once (e.g. 2 or 3 layers of the same filling).
+  const countRelleno = (id) => config.rellenosSeleccionados.filter(r => r === id).length;
 
+  const addRelleno = (id) => {
+    setConfig(prev => {
       const currentOption = getCakePriceOption(prev.cobertura, availableOptions);
       const maxFillings = currentOption?.fillings || Infinity;
       if (prev.rellenosSeleccionados.length >= maxFillings) return prev;
 
       return { ...prev, rellenosSeleccionados: [...prev.rellenosSeleccionados, id] };
+    });
+  };
+
+  const removeRelleno = (id) => {
+    setConfig(prev => {
+      const index = prev.rellenosSeleccionados.lastIndexOf(id);
+      if (index === -1) return prev;
+      const next = [...prev.rellenosSeleccionados];
+      next.splice(index, 1);
+      return { ...prev, rellenosSeleccionados: next };
     });
   };
 
@@ -275,14 +283,28 @@ function CakeConfigurator({
           {step === 3 && (
             <div className="form-group slide-in">
               <label>Elegí {requiredFillings} rellenos *</label>
+              <p className="filling-counter" aria-live="polite">
+                {config.rellenosSeleccionados.length} de {requiredFillings} elegidos · podés repetir un relleno
+              </p>
               <div className="options-list">
                 {displayedRellenoOptions.map(r => {
-                  const isSelected = config.rellenosSeleccionados.includes(r.id);
+                  const count = countRelleno(r.id);
+                  const isSelected = count > 0;
+                  const isFull = config.rellenosSeleccionados.length >= requiredFillings;
                   return (
-                    <div 
-                      key={r.id} 
-                      className={`option-list-item ${isSelected ? 'selected' : ''}`}
-                      onClick={() => toggleRelleno(r.id)}
+                    <div
+                      key={r.id}
+                      className={`option-list-item filling-option ${isSelected ? 'selected' : ''} ${isFull && !isSelected ? 'is-disabled' : ''}`}
+                      onClick={() => addRelleno(r.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          addRelleno(r.id);
+                        }
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Agregar ${r.nombre}${count ? ` (elegido ${count} ${count === 1 ? "vez" : "veces"})` : ""}`}
                     >
                       <div className="checkbox-dummy">
                         {isSelected && <div className="checkbox-inner" />}
@@ -296,6 +318,26 @@ function CakeConfigurator({
                           </>
                         )}
                       </div>
+                      {isSelected && (
+                        <div className="filling-stepper" onClick={(event) => event.stopPropagation()}>
+                          <button
+                            type="button"
+                            aria-label={`Quitar una vez ${r.nombre}`}
+                            onClick={() => removeRelleno(r.id)}
+                          >
+                            <Minus size={14} />
+                          </button>
+                          <span aria-hidden="true">×{count}</span>
+                          <button
+                            type="button"
+                            aria-label={`Sumar otra vez ${r.nombre}`}
+                            disabled={isFull}
+                            onClick={() => addRelleno(r.id)}
+                          >
+                            <Plus size={14} />
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )
                 })}
@@ -331,7 +373,7 @@ function CakeConfigurator({
                 </>
               )}
               <p className="help-text">
-                Seleccioná exactamente {requiredFillings} rellenos para esta opción.
+                Seleccioná exactamente {requiredFillings} rellenos para esta opción. Podés elegir el mismo más de una vez.
               </p>
             </div>
           )}
