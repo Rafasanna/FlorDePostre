@@ -39,12 +39,12 @@ function MobileMenuDrawer({ isOpen, onClose }) {
   };
 
   const navItems = [
-    { label: "Cómo pedir", to: "/como-pedir" },
-    { label: "Nuestro Catering", to: "/catering" },
     { label: "Tortas Personalizadas", to: "/tortas-personalizadas" },
     { label: "Postres", to: "/postres" },
-    ...(FLOR_DE_CLUB.active ? [{ label: "Flor de Club", to: "/#flor-de-club" }] : []),
     { label: "Desayunos", to: "/desayunos" },
+    { label: "Nuestro Catering", to: "/catering" },
+    ...(FLOR_DE_CLUB.active ? [{ label: "Flor de Club", to: "/#flor-de-club" }] : []),
+    { label: "Cómo pedir", to: "/como-pedir" },
     { label: "Sobre Flor de Postre", to: "/sobre" }
   ];
 
