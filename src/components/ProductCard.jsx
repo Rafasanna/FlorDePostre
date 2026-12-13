@@ -30,6 +30,29 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
     quality: "good"
   });
   const hasImage = Boolean(activeImage);
+  const description = product.descripcion?.trim() || "";
+  const showDescription =
+    Boolean(description) &&
+    description.toLocaleLowerCase() !== product.nombre?.trim().toLocaleLowerCase();
+  const descriptionRef = useRef(null);
+  const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
+  const [isDescriptionClamped, setIsDescriptionClamped] = useState(false);
+
+  // Shows "Ver más" only when the description is cut by the 2-line clamp.
+  useEffect(() => {
+    const element = descriptionRef.current;
+    if (!element || isDescriptionExpanded) return undefined;
+
+    const measure = () => {
+      setIsDescriptionClamped(element.scrollHeight - element.clientHeight > 1);
+    };
+    measure();
+
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [description, isDescriptionExpanded]);
 
   useEffect(() => {
     setActiveImageIndex(0);
@@ -139,7 +162,26 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
       <div className="product-info">
         <div>
           <h3>{product.nombre}</h3>
-          {product.descripcion?.trim().toLocaleLowerCase() !== product.nombre?.trim().toLocaleLowerCase() && product.descripcion && <p>{product.descripcion}</p>}
+          {showDescription && (
+            <>
+              <p
+                ref={descriptionRef}
+                className={isDescriptionExpanded ? "is-expanded" : undefined}
+              >
+                {description}
+              </p>
+              {(isDescriptionClamped || isDescriptionExpanded) && (
+                <button
+                  type="button"
+                  className="product-description-toggle"
+                  aria-expanded={isDescriptionExpanded}
+                  onClick={() => setIsDescriptionExpanded((expanded) => !expanded)}
+                >
+                  {isDescriptionExpanded ? "Ver menos" : "Ver más"}
+                </button>
+              )}
+            </>
+          )}
         </div>
         <div className="product-footer">
           <PromoBadge product={product} formatPrice={formatPrice} />

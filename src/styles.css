@@ -4301,6 +4301,27 @@ body::before { display: none; }
   overflow: hidden;
   font-size: 15px;
 }
+.product-info p.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+}
+.product-info .product-description-toggle {
+  min-height: 0;
+  margin-top: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.product-info .product-description-toggle:hover { color: var(--color-text); }
 .product-footer { margin-top: auto; }
 .product-footer strong, .promo-price strong { color: var(--color-text); font-family: var(--font-sans); font-weight: 600; }
 .product-image-control {

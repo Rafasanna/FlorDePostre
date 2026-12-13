@@ -13,10 +13,6 @@ export const CHRISTMAS_SEASON = {
   // Frases que se suman a la barra que se mueve (arriba del header) durante la temporada.
   barMessages: [
     "🎄 Pedidos navideños abiertos",
-    "Navidad: pedí hasta el martes 22",
-    "Año Nuevo: pedí hasta el martes 29",
-    "Retirás el 24 o el 31 hasta las 14 h",
-    "Seña del 50% por WhatsApp o en el local",
   ],
 };
 

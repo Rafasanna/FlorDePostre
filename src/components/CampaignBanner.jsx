@@ -14,10 +14,12 @@ const splitMessages = (text) => text.split("|").map((part) => part.trim()).filte
 
 function CampaignBanner({ campaign, preview = false }) {
   const message = campaign ? getCampaignBarText(campaign) : "";
-  const items = [
-    ...splitMessages(message),
-    ...(!preview && isChristmasSeason() ? CHRISTMAS_SEASON.barMessages : []),
-  ];
+  // During the Christmas season the store bar only shows the Christmas message.
+  // The admin preview keeps showing the campaign text being edited.
+  const items =
+    !preview && isChristmasSeason()
+      ? [...CHRISTMAS_SEASON.barMessages]
+      : splitMessages(message);
   const visible = items.length > 0;
   const label = items.join(". ");
 
