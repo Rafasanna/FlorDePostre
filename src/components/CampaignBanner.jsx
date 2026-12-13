@@ -1,17 +1,25 @@
 import { useEffect } from "react";
 import { CAMPAIGN_COLOR_FALLBACKS } from "../theme.js";
+import { CHRISTMAS_SEASON, isChristmasSeason } from "../config.js";
 
 const BAR_HEIGHT = 36;
-const REPEAT = 8;
 
 // Text shown in the bar: the free text written in the admin (emojis allowed).
 // Older campaigns without that text fall back to the title.
 export const getCampaignBarText = (campaign) =>
   String(campaign?.bannerText || campaign?.descripcion || campaign?.titulo || "").trim();
 
+// Phrases separated by " | " in the admin text are shown as separate items.
+const splitMessages = (text) => text.split("|").map((part) => part.trim()).filter(Boolean);
+
 function CampaignBanner({ campaign, preview = false }) {
-  const message = getCampaignBarText(campaign);
-  const visible = Boolean(campaign && message);
+  const message = campaign ? getCampaignBarText(campaign) : "";
+  const items = [
+    ...splitMessages(message),
+    ...(!preview && isChristmasSeason() ? CHRISTMAS_SEASON.barMessages : []),
+  ];
+  const visible = items.length > 0;
+  const label = items.join(". ");
 
   // Reserve space for the fixed bar above the header (only on the store, not in the admin preview).
   useEffect(() => {
@@ -27,7 +35,9 @@ function CampaignBanner({ campaign, preview = false }) {
 
   if (!visible) return null;
 
-  const colors = { ...CAMPAIGN_COLOR_FALLBACKS, ...(campaign.colors || {}) };
+  const colors = { ...CAMPAIGN_COLOR_FALLBACKS, ...(campaign?.colors || {}) };
+  const repeat = Math.max(2, Math.ceil(8 / items.length));
+  const sequence = Array.from({ length: repeat }, () => items).flat();
   const style = {
     "--campaign-background": colors.fondo,
     "--campaign-text": colors.texto
@@ -35,7 +45,7 @@ function CampaignBanner({ campaign, preview = false }) {
 
   return (
     <section
-      aria-label={message}
+      aria-label={label}
       className={`campaign-bar ${preview ? "campaign-bar--preview" : ""}`}
       role="region"
       style={style}
@@ -43,16 +53,16 @@ function CampaignBanner({ campaign, preview = false }) {
       <div className="campaign-bar__track" aria-hidden="true">
         {[0, 1].map((half) => (
           <div className="campaign-bar__group" key={half}>
-            {Array.from({ length: REPEAT }, (_, index) => (
+            {sequence.map((text, index) => (
               <span className="campaign-bar__item" key={index}>
-                {message}
+                {text}
                 <span className="campaign-bar__dot">✦</span>
               </span>
             ))}
           </div>
         ))}
       </div>
-      <p className="campaign-bar__static">{message}</p>
+      <p className="campaign-bar__static">{items[0]}</p>
     </section>
   );
 }

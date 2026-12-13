@@ -1,11 +1,4 @@
-import { CHRISTMAS_SEASON, WHATSAPP_URL } from "../config.js";
-
-const isChristmasSeason = () => {
-  if (!CHRISTMAS_SEASON.active) return false;
-  const today = new Date();
-  const until = new Date(`${CHRISTMAS_SEASON.until}T23:59:59-03:00`);
-  return today <= until;
-};
+import { CHRISTMAS_SEASON, WHATSAPP_URL, isChristmasSeason } from "../config.js";
 
 // Jagged "torn paper" edge, generated once (deterministic) so it doesn't change between renders.
 const tornEdge = (() => {
@@ -14,8 +7,8 @@ const tornEdge = (() => {
   const top = [];
   const bottom = [];
   for (let x = 0; x <= 100; x += 2.5) {
-    top.push(`${x}% ${(rnd() * 14).toFixed(1)}px`);
-    bottom.push(`${100 - x}% calc(100% - ${(rnd() * 14).toFixed(1)}px)`);
+    top.push(`${x}% ${(rnd() * 9).toFixed(1)}px`);
+    bottom.push(`${100 - x}% calc(100% - ${(rnd() * 9).toFixed(1)}px)`);
   }
   return `polygon(${[...top, ...bottom].join(", ")})`;
 })();
@@ -64,37 +57,31 @@ function ChristmasPattern() {
   );
 }
 
+// Compact Christmas card shown inside the hero, so the menu stays right below the start of the page.
 function ChristmasBanner({ onOpenMenu }) {
   if (!isChristmasSeason()) return null;
   const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(CHRISTMAS_SEASON.whatsappMessage)}`;
 
   return (
-    <section className="xmas-banner" aria-labelledby="xmas-banner-title">
-      <div className="xmas-banner__card">
-        <ChristmasPattern />
-        <div className="xmas-banner__paper" style={{ clipPath: tornEdge }}>
-          <p className="xmas-banner__eyebrow">Navidad en Flor de Postre</p>
-          <h2 className="xmas-banner__title" id="xmas-banner-title">
-            Pedidos navideños abiertos
-          </h2>
-          <p className="xmas-banner__text">
-            Agendá tu pedido hasta el <strong>martes 22</strong> para Navidad y hasta el <strong>martes 29</strong> para Año Nuevo.
-            Retirás el 24 o el 31 hasta las 14&nbsp;h.
-          </p>
-          <div className="xmas-banner__actions">
-            <a className="xmas-banner__cta" href={whatsappHref} rel="noopener noreferrer" target="_blank">
-              Agendá tu pedido
-            </a>
-            {onOpenMenu && (
-              <button className="xmas-banner__link" type="button" onClick={onOpenMenu}>
-                Ver menú navideño
-              </button>
-            )}
-          </div>
-          <p className="xmas-banner__note">Con una seña del 50%</p>
+    <aside className="xmas-card" aria-labelledby="xmas-card-title">
+      <ChristmasPattern />
+      <div className="xmas-card__paper" style={{ clipPath: tornEdge }}>
+        <h2 className="xmas-card__title" id="xmas-card-title">Pedidos navideños abiertos</h2>
+        <p className="xmas-card__text">
+          <span>Navidad hasta el <strong>martes 22</strong></span> · <span>Año Nuevo hasta el <strong>martes 29</strong></span>
+        </p>
+        <div className="xmas-card__actions">
+          <a className="xmas-card__cta" href={whatsappHref} rel="noopener noreferrer" target="_blank">
+            Agendá tu pedido
+          </a>
+          {onOpenMenu && (
+            <button className="xmas-card__link" type="button" onClick={onOpenMenu}>
+              Ver menú navideño
+            </button>
+          )}
         </div>
       </div>
-    </section>
+    </aside>
   );
 }
 

@@ -720,8 +720,7 @@ function App() {
             path="/"
             element={
               <>
-                <Hero />
-                <ChristmasBanner onOpenMenu={homeCampaign ? goToCampaignSpecial : goToMenu} />
+                <Hero seasonalSlot={<ChristmasBanner onOpenMenu={homeCampaign ? goToCampaignSpecial : goToMenu} />} />
                 <DailyMenuSection
                   cart={dailyCartState}
                   addToCart={handleDailyAddToCart}

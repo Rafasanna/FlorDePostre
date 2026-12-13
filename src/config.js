@@ -10,6 +10,19 @@ export const CHRISTMAS_SEASON = {
   active: true,
   until: "2026-12-31",
   whatsappMessage: "Hola! Quiero agendar un pedido navideño 🎄",
+  // Frases que se suman a la barra que se mueve (arriba del header) durante la temporada.
+  barMessages: [
+    "🎄 Pedidos navideños abiertos",
+    "Navidad: pedí hasta el martes 22",
+    "Año Nuevo: pedí hasta el martes 29",
+    "Retirás el 24 o el 31 hasta las 14 h",
+    "Seña del 50% por WhatsApp o en el local",
+  ],
+};
+
+export const isChristmasSeason = (now = new Date()) => {
+  if (!CHRISTMAS_SEASON.active) return false;
+  return now <= new Date(`${CHRISTMAS_SEASON.until}T23:59:59-03:00`);
 };
 
 // Flor de Club: subí el video a public/videos/flor-de-club.mp4 (vertical, 9:16).
@@ -17,5 +30,6 @@ export const CHRISTMAS_SEASON = {
 export const FLOR_DE_CLUB = {
   active: true,
   video: "/videos/flor-de-club.mp4",
+  poster: "/videos/flor-de-club-poster.jpg",
   whatsappMessage: "Hola! Quiero consultar mis puntos de Flor de Club 🌸",
 };

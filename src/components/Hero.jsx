@@ -30,7 +30,7 @@ const carouselImages = isSummerSeason()
   ? summerCarouselImages.map(([src]) => src)
   : regularCarouselImages;
 
-function Hero() {
+function Hero({ seasonalSlot = null }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [preloadedImageIndexes, setPreloadedImageIndexes] = useState(
     () => new Set([0]),
@@ -88,6 +88,7 @@ function Hero() {
               {isSummerSeason() ? "Ver opciones de verano" : "Ver el menú"}
             </a>
           </div>
+          {seasonalSlot}
         </div>
 
         <div className="hero-visual" aria-label="Pasteleria Flor de Postre">

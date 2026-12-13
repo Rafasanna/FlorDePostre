@@ -54,6 +54,7 @@ function FlorDeClubBanner() {
               muted
               onError={() => setVideoFailed(true)}
               playsInline
+              poster={FLOR_DE_CLUB.poster}
               preload="metadata"
               src={FLOR_DE_CLUB.video}
             />
