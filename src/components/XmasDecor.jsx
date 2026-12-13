@@ -21,22 +21,3 @@ export function XmasTrees({ className = "" }) {
     </svg>
   );
 }
-
-export function XmasBow({ className = "" }) {
-  return (
-    <svg className={className} viewBox="0 0 80 66" aria-hidden="true" focusable="false">
-      <g fill="#7d2a35">
-        <path d="M37 30 L25 60 L32 56 L35 63 L41 33 Z" />
-        <path d="M43 30 L55 60 L48 56 L45 63 L39 33 Z" />
-        <path d="M40 27 C31 10 7 5 7 20 C7 33 29 33 40 29 Z" />
-        <path d="M40 27 C49 10 73 5 73 20 C73 33 51 33 40 29 Z" />
-      </g>
-      <g fill="none" stroke="#fbfaf3" strokeOpacity=".35" strokeWidth="1.6" strokeLinecap="round">
-        <path d="M34 25 C27 15 15 13 14 20" />
-        <path d="M46 25 C53 15 65 13 66 20" />
-      </g>
-      <ellipse cx="40" cy="28" rx="6.5" ry="6" fill="#943f56" />
-      <ellipse cx="38.6" cy="26.4" rx="2.2" ry="1.6" fill="#fbfaf3" fillOpacity=".35" />
-    </svg>
-  );
-}

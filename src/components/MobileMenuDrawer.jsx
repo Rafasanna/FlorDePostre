@@ -35,7 +35,7 @@ function MobileMenuDrawer({ isOpen, onClose }) {
     color: 'var(--cocoa)',
     textDecoration: 'none',
     fontSize: '1.1rem',
-    cursor: 'pointer'
+    cursor: 'var(--cursor-pointer)'
   };
 
   const navItems = [

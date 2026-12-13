@@ -21,7 +21,7 @@ const selectSizeCtaStyle = {
   borderRadius: "999px",
   boxShadow: "var(--shadow-soft)",
   color: "var(--color-text)",
-  cursor: "pointer",
+  cursor: "var(--cursor-pointer)",
   display: "inline-flex",
   fontSize: "0.82rem",
   fontWeight: 800,
@@ -300,7 +300,7 @@ function PostresSection({ postres = postresBase, formatPrice, onAddToCart, isPri
                     borderRadius: "999px",
                     boxShadow: "var(--shadow-soft)",
                     color: "var(--cocoa)",
-                    cursor: "pointer",
+                    cursor: "var(--cursor-pointer)",
                     fontWeight: 800,
                     minHeight: "48px",
                     padding: "0 44px 0 18px"

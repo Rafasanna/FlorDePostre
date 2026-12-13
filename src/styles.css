@@ -85,7 +85,7 @@ a {
 }
 
 button {
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 img {
@@ -915,7 +915,7 @@ h1 {
   border-radius: 50%;
   box-shadow: 0 8px 18px color-mix(in srgb, var(--color-text) 10%, transparent);
   color: var(--cocoa);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   display: inline-flex;
   height: 38px;
   justify-content: center;
@@ -2008,7 +2008,7 @@ h1 {
   border: 0;
   background: transparent;
   color: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font: inherit;
   text-align: left;
   transition: background 0.2s;
@@ -2141,7 +2141,7 @@ h1 {
   border: 2px solid color-mix(in srgb, var(--color-white-warm) 78%, transparent);
   border-radius: 14px;
   box-shadow: 0 8px 18px color-mix(in srgb, var(--color-text) 12%, transparent);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   flex: 0 0 auto;
   height: 64px;
   overflow: hidden;
@@ -2308,7 +2308,7 @@ h1 {
   background: color-mix(in srgb, var(--color-white) 72%, transparent);
   border: 0;
   border-radius: 999px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   height: 7px;
   padding: 0;
   transition: background-color 260ms ease, transform 260ms ease, width 260ms ease;
@@ -2591,7 +2591,7 @@ h1 {
   background: var(--white);
   border: 1px solid color-mix(in srgb, var(--color-rose-old) 42%, transparent);
   border-radius: 12px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: all 0.2s;
   gap: 12px;
 }
@@ -3195,7 +3195,7 @@ body {
   padding: 0 18px;
   width: fit-content;
   transition: all 0.2s ease-in-out;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 a.breakfast-price:hover {
@@ -4274,7 +4274,7 @@ body::before { display: none; }
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 .product-info .product-description-toggle:hover { color: var(--color-text); }
 .product-footer { margin-top: auto; }
@@ -4430,7 +4430,7 @@ body::before { display: none; }
 
 .filling-option.is-disabled {
   opacity: 0.55;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 .filling-option:focus-visible {
@@ -4444,7 +4444,7 @@ body::before { display: none; }
   align-items: center;
   gap: 6px;
   margin-left: auto;
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 .filling-stepper button {
@@ -4457,7 +4457,7 @@ body::before { display: none; }
   border-radius: 50%;
   background: var(--white);
   color: var(--cocoa);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .filling-stepper button:disabled {
@@ -4499,7 +4499,7 @@ body::before { display: none; }
   border: 1px solid color-mix(in srgb, var(--color-sage) 55%, transparent);
   border-radius: 999px;
   color: var(--cocoa);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font-weight: 700;
   list-style: none;
 }
@@ -4889,3 +4889,18 @@ body::before { display: none; }
   .order-guide__card { animation: none; }
   .order-guide__help a { transition: none; }
 }
+
+/* Cursor bordó (el mismo color de los botones de agregar) */
+:root {
+  --cursor-default: url("/cursors/arrow.svg") 4 3, auto;
+  --cursor-pointer: url("/cursors/hand.svg") 11 4, pointer;
+}
+html { cursor: var(--cursor-default); }
+a,
+button,
+summary,
+select,
+label[for],
+[role="button"] { cursor: var(--cursor-pointer); }
+input,
+textarea { caret-color: #9b3138; }

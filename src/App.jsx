@@ -815,7 +815,7 @@ function App() {
         </div>
       </main>
 
-      <button className={`floating-cart ${normalizedPathname === "/" ? "home-floating-cart" : ""}`} onClick={handleFloatingButtonClick} aria-label={isFloatingCartButton ? "Ver carrito" : floatingButtonLabel} style={{ border: 'none', fontFamily: 'inherit', cursor: 'pointer' }}>
+      <button className={`floating-cart ${normalizedPathname === "/" ? "home-floating-cart" : ""}`} onClick={handleFloatingButtonClick} aria-label={isFloatingCartButton ? "Ver carrito" : floatingButtonLabel} style={{ border: 'none', fontFamily: 'inherit', cursor: 'var(--cursor-pointer)' }}>
         <ShoppingBag size={18} />
         <span>{floatingButtonLabel} {isFloatingCartButton && itemCount > 0 && `(${itemCount})`}</span>
       </button>

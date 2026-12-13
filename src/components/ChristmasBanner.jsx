@@ -81,6 +81,16 @@ function ChristmasBanner({ onOpenMenu }) {
           )}
         </div>
       </div>
+      <img
+        className="xmas-card__cookie"
+        src="/images/navidad/galletita.webp"
+        alt=""
+        aria-hidden="true"
+        width="222"
+        height="300"
+        loading="lazy"
+        decoding="async"
+      />
     </aside>
   );
 }
