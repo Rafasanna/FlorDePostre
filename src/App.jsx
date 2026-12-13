@@ -725,7 +725,7 @@ function App() {
 
   return (
     <div className="site-shell">
-      <CampaignBanner campaign={homeCampaign} />
+      <CampaignBanner campaign={activeCampaign} />
 
       <Header 
         onOpenSearch={() => setIsSearchOpen(true)} 
