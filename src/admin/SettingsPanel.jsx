@@ -91,6 +91,7 @@ export default function SettingsPanel({ catalog, service, onSaved, kind }) {
       if (field === "titulo" && !catalog.campaigns.some((item) => item.id === campaign.id) && (!campaign.evento || campaign.evento === campaign.titulo)) campaign.evento = value;
       next.campaigns[index][field] = value;
       if (field === "bannerText") next.campaigns[index].descripcion = value;
+      if (field === "bannerText" && !campaign.titulo.trim()) { campaign.titulo = value.trim().slice(0, 80); if (!campaign.evento) campaign.evento = campaign.titulo; }
       return next;
     });
   };
@@ -184,7 +185,7 @@ export default function SettingsPanel({ catalog, service, onSaved, kind }) {
         <SettingField label="Notas"><input value={size.notes} onChange={(e) => changeSize(index, "notes", e.target.value)}/></SettingField>
       </article>)}
     </section>}
-    {kind === "campaigns" && <section className="a-card a-setting-section a-campaign-section"><div className="a-section-head"><div><h2>Campañas</h2><p>La campaña activada aparece como una barra debajo del menú, solo en el inicio y durante las fechas indicadas. Los cambios se publican al guardar.</p></div><button className="a-btn a-secondary" type="button" onClick={() => set({ ...draft, campaigns: [...draft.campaigns, { id: newId("campana"), evento: "", titulo: "", bannerText: "", descripcion: "", decoracion: "", notas: "", active: false, activa: false, fechaInicio: null, fechaFin: null, colors: { fondo: "#faeeee", texto: "#392a2f", acento: "#b76575", badge: "#fff6f3" } }] })}><Plus size={15}/> Agregar campaña</button></div>
+    {kind === "campaigns" && <section className="a-card a-setting-section a-campaign-section"><div className="a-section-head"><div><h2>Campañas</h2><p>La campaña activada aparece como una barra con texto en movimiento arriba de todo, solo en el inicio y durante las fechas indicadas. Los cambios se publican al guardar.</p></div><button className="a-btn a-secondary" type="button" onClick={() => set({ ...draft, campaigns: [...draft.campaigns, { id: newId("campana"), evento: "", titulo: "", bannerText: "", descripcion: "", decoracion: "", notas: "", active: false, activa: false, fechaInicio: null, fechaFin: null, colors: { fondo: "#faeeee", texto: "#392a2f", acento: "#b76575", badge: "#fff6f3" } }] })}><Plus size={15}/> Agregar campaña</button></div>
       {draft.campaigns.map((campaign, index) => {
         const savedCampaign = savedCampaigns.get(campaign.id);
         const hasChanges = !savedCampaign || JSON.stringify(campaign) !== JSON.stringify(savedCampaign);
@@ -194,11 +195,10 @@ export default function SettingsPanel({ catalog, service, onSaved, kind }) {
             <div><span className="a-campaign-number">Campaña {index + 1}</span><h3 id={`campaign-heading-${campaign.id}`}>{campaign.titulo || "Campaña nueva"}</h3></div>
             <div className="a-campaign-badges"><span className={`a-campaign-status a-campaign-status-${status.kind}`}>{status.label}</span>{hasChanges && <span className="a-campaign-status a-campaign-status-unsaved">Sin guardar</span>}</div>
           </div>
-          <div className="a-campaign-preview"><span className="a-campaign-preview-label">Así se vería la barra en la tienda</span><div inert><CampaignBanner campaign={{ ...campaign, titulo: campaign.titulo || "Título de la barra" }} /></div></div>
-          <div className="a-campaign-fields"><h4>Lo que aparece en la barra</h4><p>Escribí el título y el mensaje. Vas a ver los cambios arriba antes de guardar.</p>
-            <SettingField label="Título de la barra"><input value={campaign.titulo} onChange={(e) => changeCampaign(index, "titulo", e.target.value)}/></SettingField>
-            <SettingField label="Mensaje de la barra (opcional)"><input value={campaign.bannerText || campaign.descripcion} onChange={(e) => changeCampaign(index, "bannerText", e.target.value)}/></SettingField>
-            <SettingField label="Ícono de la barra (opcional)"><input value={campaign.decoracion} onChange={(e) => changeCampaign(index, "decoracion", e.target.value)}/></SettingField>
+          <div className="a-campaign-preview"><span className="a-campaign-preview-label">Así se vería la barra en la tienda</span><div inert><CampaignBanner preview campaign={{ ...campaign, bannerText: campaign.bannerText || "Escribí el texto de la barra ✨" }} /></div></div>
+          <div className="a-campaign-fields"><h4>Lo que aparece en la barra</h4><p>Escribí el texto tal cual querés que se vea. Podés usar emojis (en Mac: Control + Cmd + Espacio; en el celular, desde el teclado). Vas a ver los cambios arriba antes de guardar.</p>
+            <SettingField label="Texto de la barra"><input maxLength={500} placeholder="🎄 Menú navideño: dulce y salado para compartir" value={campaign.bannerText || campaign.descripcion} onChange={(e) => changeCampaign(index, "bannerText", e.target.value)}/></SettingField>
+            <SettingField label="Nombre de la campaña (no se ve en la tienda)"><input value={campaign.titulo} onChange={(e) => changeCampaign(index, "titulo", e.target.value)}/></SettingField>
           </div>
           <div className="a-campaign-fields"><h4>Productos especiales</h4><p>Al crear la campaña, este nombre se completa con el título. Podés cambiarlo para vincular productos del mismo evento. No aparece en la barra.</p>
             <SettingField label="Nombre del evento"><input value={campaign.evento} onChange={(e) => changeCampaign(index, "evento", e.target.value)}/></SettingField>
@@ -206,7 +206,7 @@ export default function SettingsPanel({ catalog, service, onSaved, kind }) {
           <div className="a-campaign-fields"><h4>Publicación</h4><p>Solo una campaña puede estar activada a la vez. Si dejás las fechas vacías, se muestra mientras esté activada.</p>
             <div className="a-setting-grid"><SettingField label="Fecha inicio"><input type="date" value={campaign.fechaInicio ?? ""} onChange={(e) => changeCampaign(index, "fechaInicio", e.target.value || null)}/></SettingField><SettingField label="Fecha fin"><input type="date" value={campaign.fechaFin ?? ""} onChange={(e) => changeCampaign(index, "fechaFin", e.target.value || null)}/></SettingField><label className="a-check"><input type="checkbox" checked={campaign.active} onChange={(e) => changeCampaign(index, "active", e.target.checked)}/> Activar campaña</label></div>
           </div>
-          <div className="a-campaign-fields"><h4>Colores de la barra</h4><div className="a-setting-grid">{[["fondo", "Fondo"], ["texto", "Texto"], ["acento", "Bordes"], ["badge", "Fondo del ícono"]].map(([color, label]) => <SettingField key={color} label={label}><input type="color" value={campaign.colors[color]} onChange={(e) => changeCampaignColor(index, color, e.target.value)}/></SettingField>)}</div></div>
+          <div className="a-campaign-fields"><h4>Colores de la barra</h4><div className="a-setting-grid">{[["fondo", "Color de la barra"], ["texto", "Color del texto"]].map(([color, label]) => <SettingField key={color} label={label}><input type="color" value={campaign.colors[color]} onChange={(e) => changeCampaignColor(index, color, e.target.value)}/></SettingField>)}</div></div>
           {(hasChanges || saveFeedback?.campaignId === campaign.id) && <div className="a-campaign-actions">
             {saveFeedback?.campaignId === campaign.id ? <span className={saveFeedback.kind === "error" ? "a-error" : "a-campaign-saved"} role={saveFeedback.kind === "error" ? "alert" : undefined}>{saveFeedback.message}</span> : <span>Estos cambios todavía no aparecen en la tienda.</span>}
             {hasChanges && <button className="a-btn" type="button" onClick={() => save(campaign.id)} disabled={saving || !service.writesEnabled}><Save size={16}/>{saving ? "Guardando…" : "Guardar cambios"}</button>}

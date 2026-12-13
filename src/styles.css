@@ -2770,85 +2770,107 @@ h1 {
   line-height: 1.5;
 }
 
-/* Campaigns and monthly maintenance */
-.campaign-banner {
-  align-items: center;
-  background: var(--campaign-background, var(--rose-soft));
-  border-block: 1px solid var(--campaign-accent, var(--rose-old));
-  border-radius: 0;
-  box-shadow: none;
-  color: var(--campaign-text, var(--cocoa));
-  display: flex;
-  gap: 14px;
-  justify-content: space-between;
-  left: 0;
-  margin: 0;
-  min-height: 38px;
-  overflow: hidden;
-  padding: 5px clamp(18px, 5vw, 68px);
+/* Campaign bar: fixed above the header, scrolling text */
+:root {
+  --promo-bar-h: 0px;
+}
+
+body {
+  padding-top: var(--promo-bar-h, 0px);
+}
+
+.nav {
+  top: var(--promo-bar-h, 0px);
+}
+
+.campaign-bar {
   position: fixed;
+  top: 0;
   right: 0;
-  top: var(--header-height, 90px);
-  z-index: 900;
-}
-
-.campaign-banner-copy {
-  align-items: center;
+  left: 0;
+  z-index: 1001;
   display: flex;
-  gap: 9px;
-  min-width: 0;
-}
-
-.campaign-banner-copy > span {
   align-items: center;
-  background: var(--campaign-badge, var(--rose-pastel));
-  border: 1px solid var(--campaign-accent, var(--rose-old));
-  border-radius: 999px;
-  display: inline-flex;
-  flex: 0 0 auto;
-  height: 26px;
-  justify-content: center;
-  width: 26px;
-}
-
-.campaign-banner-copy p {
-  align-items: center;
+  height: 36px;
+  overflow: hidden;
+  background: var(--campaign-background, var(--rose-soft));
   color: var(--campaign-text, var(--cocoa));
+}
+
+.campaign-bar--preview {
+  position: relative;
+  z-index: auto;
+  border-radius: 10px;
+}
+
+.campaign-bar__track {
   display: flex;
-  flex-wrap: wrap;
-  font-size: 0.88rem;
-  gap: 7px;
-  line-height: 1.35;
+  flex: 0 0 auto;
+  width: max-content;
+  animation: campaign-marquee 45s linear infinite;
+}
+
+.campaign-bar:hover .campaign-bar__track {
+  animation-play-state: paused;
+}
+
+.campaign-bar__group {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.campaign-bar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.campaign-bar__dot {
+  font-size: 0.6rem;
+  opacity: 0.7;
+}
+
+.campaign-bar__static {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
   margin: 0;
 }
 
-.campaign-banner-copy strong {
-  color: var(--campaign-text, var(--cocoa));
-  font-weight: 800;
+@keyframes campaign-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-.campaign-banner-link {
-  align-items: center;
-  background: var(--campaign-badge, var(--rose-pastel));
-  border: 1px solid var(--campaign-accent, var(--rose-old));
-  border-radius: 999px;
-  color: var(--campaign-text, var(--cocoa));
-  display: inline-flex;
-  flex: 0 0 auto;
-  font-size: 0.84rem;
-  font-weight: 800;
-  min-height: 28px;
-  padding: 0 12px;
-  transition: background 180ms ease, transform 180ms ease;
-}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-bar {
+    justify-content: center;
+  }
 
-.campaign-banner-link:hover {
-  background: var(--campaign-accent, var(--rose-old));
-  transform: translateY(-1px);
-}
+  .campaign-bar__track {
+    display: none;
+  }
 
-.campaign-banner-patrio-sutil {
-  background: var(--campaign-background, var(--rose-soft));
+  .campaign-bar__static {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    padding: 0 16px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .featured-products {
@@ -3588,29 +3610,6 @@ a.breakfast-price:active {
 }
 
 @media (max-width: 768px) {
-  .campaign-banner {
-    align-items: center;
-    flex-direction: row;
-    gap: 8px;
-    min-height: 36px;
-    padding: 5px 12px;
-    top: 66px;
-  }
-
-  .campaign-banner-copy {
-    gap: 6px;
-  }
-
-  .campaign-banner-copy p {
-    font-size: 0.78rem;
-    gap: 5px;
-  }
-
-  .campaign-banner-link {
-    font-size: 0.78rem;
-    min-height: 28px;
-    padding: 0 10px;
-  }
 
   .values-grid {
     grid-template-columns: 1fr;
@@ -4359,7 +4358,6 @@ body::before { display: none; }
   .footer { gap: 24px; padding: 36px 20px 88px; }
   .footer-links { justify-content: center; flex-direction: row; flex-wrap: wrap; gap: 12px; }
   .footer-links a { flex: 0 0 auto; width: auto; }
-  .campaign-banner { top: var(--header-height, 60px); }
   .home-floating-cart { display: none; }
 }
 

@@ -704,14 +704,14 @@ function App() {
 
   return (
     <div className="site-shell">
+      <CampaignBanner campaign={homeCampaign} />
+
       <Header 
         onOpenSearch={() => setIsSearchOpen(true)} 
         onOpenMenu={() => setIsMobileMenuOpen(true)}
         onOpenDailyMenu={goToMenu}
         itemCount={itemCount}
       />
-
-      <CampaignBanner campaign={homeCampaign} onOpenSpecial={goToCampaignSpecial} />
 
       <main>
         <div className="page-transition" key={pathname}>

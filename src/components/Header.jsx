@@ -10,7 +10,8 @@ function Header({ onOpenSearch, onOpenMenu, onOpenDailyMenu, itemCount }) {
   useEffect(() => {
     const updateHeaderHeight = () => {
       if (headerRef.current) {
-        const height = headerRef.current.getBoundingClientRect().height;
+        // bottom includes the campaign bar above the header, if any
+        const height = headerRef.current.getBoundingClientRect().bottom;
         document.documentElement.style.setProperty("--header-height", `${height}px`);
       }
     };
