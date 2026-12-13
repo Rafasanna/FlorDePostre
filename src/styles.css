@@ -4518,6 +4518,20 @@ body::before { display: none; }
     text-align: center;
   }
 
+  .postres-listing .postres-size-info {
+    width: 100%;
+  }
+
+  .postres-listing .postres-size-info summary {
+    margin-inline: auto;
+  }
+
+  .postres-listing .postres-size-info[open] p {
+    max-width: 35ch;
+    margin: 12px auto 0;
+    text-align: center;
+  }
+
   .postres-listing .section-heading h2,
   .postres-listing .section-heading > p,
   .postres-listing .section-heading .back-link {

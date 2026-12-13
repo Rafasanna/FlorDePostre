@@ -56,6 +56,14 @@ const localSinTaccProducts = dailyProducts.filter(
   (product) => product.sinTacc || product.categoria === "Sin TACC"
 );
 
+// Fotos conservadas en Cloudinary que quedaron sin asociar en el catálogo.
+// Una foto nueva cargada desde el administrador siempre tiene prioridad.
+const recoveredPostreImages = {
+  "crumble-manzana-nuez": "https://res.cloudinary.com/de8eotwy4/image/upload/v1780321512/CRUMBLE_DE_MANZANA_h1jqs0.jpg",
+  "tarta-ricota": "https://res.cloudinary.com/de8eotwy4/image/upload/v1780321646/TARTITA_DE_RICOTA_Y_DULCE_DE_LECHE_1_nuea3s.jpg",
+  tiramisu: "https://res.cloudinary.com/de8eotwy4/image/upload/v1780321655/TIRAMISU_m6s3zr.jpg"
+};
+
 const dedupeProductsById = (products) => {
   const seen = new Set();
   return products.filter((product) => {
@@ -342,7 +350,11 @@ function App() {
   );
 
   const postresProductsFinal = useMemo(
-    () => resolvePostresWithSizes(postresProducts, postresTamanos, postresConfig),
+    () => resolvePostresWithSizes(postresProducts, postresTamanos, postresConfig).map((postre) => {
+      const recoveredImage = recoveredPostreImages[postre.id];
+      if (!recoveredImage || getPrimaryProductImage(postre)) return postre;
+      return { ...postre, imagen: recoveredImage, imagenes: [recoveredImage] };
+    }),
     [postresConfig, postresProducts, postresTamanos]
   );
 
