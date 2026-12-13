@@ -27,17 +27,13 @@ function TortasSection({ onAddToCart, tortaSizes, coberturas, rellenos, tortaExt
     }
   }, [activeImageIndex, availableImages.length]);
 
-  const goToPreviousImage = () => {
-    if (availableImages.length === 0) return;
-
-    setActiveImageIndex((index) => (index - 1 + availableImages.length) % availableImages.length);
-  };
-
-  const goToNextImage = () => {
-    if (availableImages.length === 0) return;
-
-    setActiveImageIndex((index) => (index + 1) % availableImages.length);
-  };
+  useEffect(() => {
+    if (availableImages.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const interval = window.setInterval(() => {
+      if (!document.hidden) setActiveImageIndex((index) => (index + 1) % availableImages.length);
+    }, 5000);
+    return () => window.clearInterval(interval);
+  }, [availableImages.length]);
 
   const handleImageError = (image) => {
     setFailedImages((current) => (current.includes(image) ? current : [...current, image]));
@@ -76,12 +72,6 @@ function TortasSection({ onAddToCart, tortaSizes, coberturas, rellenos, tortaExt
             })}
             {availableImages.length > 1 && (
               <>
-                <button className="tortas-carousel-control previous" type="button" onClick={goToPreviousImage} aria-label="Imagen anterior de torta personalizada">
-                  ‹
-                </button>
-                <button className="tortas-carousel-control next" type="button" onClick={goToNextImage} aria-label="Imagen siguiente de torta personalizada">
-                  ›
-                </button>
                 <div className="tortas-carousel-dots">
                   {availableImages.map((image, index) => (
                     <button

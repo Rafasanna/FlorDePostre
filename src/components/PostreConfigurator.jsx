@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X, ShoppingBag } from "lucide-react";
+import { isChristmasSeason } from "../config.js";
 
 // Componente legado no montado actualmente; PostresSection usa los tamaños resueltos desde App.
 const formatPrice = (value) =>
@@ -119,7 +120,7 @@ function PostreConfigurator({ postre, onClose, onAddToCart }) {
 
         <div className="cart-footer">
           <button
-            className={`primary-button whatsapp-button ${!isFormValid ? "disabled" : ""}`}
+            className={`primary-button whatsapp-button ${isChristmasSeason() ? "christmas-add-button" : ""} ${!isFormValid ? "disabled" : ""}`}
             onClick={handleSend}
             disabled={!isFormValid}
           >

@@ -12,6 +12,7 @@ import {
   tortaExtras as fallbackTortaExtras
 } from "../data/tortasData.js";
 import { usesNeonCatalog } from "../services/catalog.js";
+import { isChristmasSeason } from "../config.js";
 
 function CakeSummary({
   config,
@@ -208,7 +209,7 @@ function CakeSummary({
             <button className="secondary-button" onClick={onEdit} style={{ flex: 'none', padding: '12px' }}>
               <Edit2 size={18} />
             </button>
-            <button className="primary-button whatsapp-button" onClick={handleSend} disabled={!canAddToCart} style={{ flex: 1 }}>
+            <button className={`primary-button whatsapp-button ${isChristmasSeason() ? "christmas-add-button" : ""}`} onClick={handleSend} disabled={!canAddToCart} style={{ flex: 1 }}>
               <ShoppingBag size={18} />
               Agregar a Mi pedido
             </button>

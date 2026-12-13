@@ -366,3 +366,24 @@
   .xmas-hero-trees { width: 40px; vertical-align: -5px; }
   .hero-xmas-bow { top: -18px; right: 20px; width: 56px; }
 }
+
+/* Add-to-order buttons share the Flor de Club burgundy during Christmas. */
+.product-footer button.christmas-add-button,
+.primary-button.christmas-add-button {
+  background: var(--club-red);
+  color: var(--club-cream);
+  border-color: var(--club-red);
+  box-shadow: none;
+}
+.product-footer button.christmas-add-button:not(.added):hover,
+.primary-button.christmas-add-button:hover {
+  background: #7f262d;
+  color: var(--club-cream);
+}
+.product-footer button.christmas-add-button svg,
+.primary-button.christmas-add-button svg { color: var(--club-cream); }
+.product-footer button.christmas-add-button.added {
+  background: var(--color-sage);
+  color: var(--color-text);
+}
+.product-footer button.christmas-add-button.added svg { color: var(--color-text); }

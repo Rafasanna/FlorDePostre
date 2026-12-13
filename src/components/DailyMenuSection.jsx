@@ -195,6 +195,7 @@ function DailyMenuSection({
               <ProductCard
                 key={product.id}
                 product={product}
+                showFullDescription={activeCategory === "Especial"}
                 quantity={cart[product.id] || 0}
                 onAdd={addToCart}
                 formatPrice={formatPrice}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { CalendarDays, MessageCircle, ShoppingBag, Sparkle } from "lucide-react";
 import { postresBase } from "../data/postresData.js";
-import { WHATSAPP_URL } from "../config.js";
+import { WHATSAPP_URL, isChristmasSeason } from "../config.js";
 import { useIntersectionObserver } from "../hooks/useIntersectionObserver.js";
 import { getDisplayImageUrl, getProductImages, getResponsiveImageSrcSet } from "../utils/productImages.js";
 import BackLink from "./BackLink.jsx";
@@ -349,7 +349,7 @@ function PostresSection({ postres = postresBase, formatPrice, onAddToCart, isPri
             </a>
 
             {selectedSize && onAddToCart && (
-              <button className="primary-button" type="button" onClick={handleAddPostreToCart}>
+              <button className={`primary-button ${isChristmasSeason() ? "christmas-add-button" : ""}`} type="button" onClick={handleAddPostreToCart}>
                 <ShoppingBag size={18} />
                 Agregar a Mi pedido
               </button>

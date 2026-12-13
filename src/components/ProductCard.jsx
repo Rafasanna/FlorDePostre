@@ -4,15 +4,19 @@ import ProductBadge from "./ProductBadge.jsx";
 import PromoBadge from "./PromoBadge.jsx";
 import { getProductBadges, hasActiveOffer } from "../utils/seasonal.js";
 import { getDisplayImageUrl, getProductImages, getResponsiveImageSrcSet } from "../utils/productImages.js";
+import { isChristmasSeason } from "../config.js";
 
 const isProductOrderable = (product) =>
   Boolean(product) && product.disponible !== false && product.reservado !== true;
 
-function ProductCard({ product, quantity, onAdd, formatPrice }) {
+function ProductCard({ product, quantity, onAdd, formatPrice, showFullDescription = false }) {
   const addFeedbackTimeoutRef = useRef(null);
   const [justAdded, setJustAdded] = useState(false);
   const [failedImages, setFailedImages] = useState([]);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [outgoingImage, setOutgoingImage] = useState("");
+  const [isActiveImageReady, setIsActiveImageReady] = useState(true);
+  const outgoingImageTimeoutRef = useRef(null);
   const badges = getProductBadges(product);
   const productImages = useMemo(() => getProductImages(product), [product]);
   const imagesKey = productImages.join("|");
@@ -41,7 +45,7 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
   // Shows "Ver más" only when the description is cut by the 2-line clamp.
   useEffect(() => {
     const element = descriptionRef.current;
-    if (!element || isDescriptionExpanded) return undefined;
+    if (!element || isDescriptionExpanded || showFullDescription) return undefined;
 
     const measure = () => {
       setIsDescriptionClamped(element.scrollHeight - element.clientHeight > 1);
@@ -52,11 +56,13 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [description, isDescriptionExpanded]);
+  }, [description, isDescriptionExpanded, showFullDescription]);
 
   useEffect(() => {
     setActiveImageIndex(0);
     setFailedImages([]);
+    setOutgoingImage("");
+    setIsActiveImageReady(true);
   }, [imagesKey]);
 
   useEffect(() => {
@@ -69,7 +75,23 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
     if (addFeedbackTimeoutRef.current) {
       window.clearTimeout(addFeedbackTimeoutRef.current);
     }
+    if (outgoingImageTimeoutRef.current) {
+      window.clearTimeout(outgoingImageTimeoutRef.current);
+    }
   }, []);
+
+  const changeImage = (nextIndex) => {
+    if (!hasMultipleImages || !isActiveImageReady) return;
+    if (outgoingImageTimeoutRef.current) window.clearTimeout(outgoingImageTimeoutRef.current);
+    setOutgoingImage(activeImage);
+    setIsActiveImageReady(false);
+    setActiveImageIndex(nextIndex);
+  };
+
+  const handleImageLoad = () => {
+    setIsActiveImageReady(true);
+    outgoingImageTimeoutRef.current = window.setTimeout(() => setOutgoingImage(""), 420);
+  };
 
   const handleAdd = () => {
     if (!isProductOrderable(product)) return;
@@ -91,6 +113,8 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
     setFailedImages((currentImages) =>
       currentImages.includes(activeImage) ? currentImages : [...currentImages, activeImage]
     );
+    setOutgoingImage("");
+    setIsActiveImageReady(true);
   };
 
   const handlePreviousImage = (event) => {
@@ -99,7 +123,7 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
 
     if (!hasMultipleImages) return;
 
-    setActiveImageIndex((index) => (index - 1 + availableImages.length) % availableImages.length);
+    changeImage((activeImageIndex - 1 + availableImages.length) % availableImages.length);
   };
 
   const handleNextImage = (event) => {
@@ -108,14 +132,24 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
 
     if (!hasMultipleImages) return;
 
-    setActiveImageIndex((index) => (index + 1) % availableImages.length);
+    changeImage((activeImageIndex + 1) % availableImages.length);
   };
 
   return (
     <article className="product-card">
       <div className={hasImage ? "product-media" : "product-media placeholder"}>
+        {outgoingImage && outgoingImage !== activeImage && (
+          <img
+            className="product-media-image product-media-image-outgoing"
+            src={getDisplayImageUrl(outgoingImage, { width: 768, quality: "good" })}
+            alt=""
+            aria-hidden="true"
+          />
+        )}
         {hasImage && (
           <img 
+            key={activeImage}
+            className={`product-media-image ${isActiveImageReady ? "is-ready" : ""}`}
             src={activeImageUrl} 
             srcSet={activeImageSrcSet || undefined}
             sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 960px) calc(50vw - 42px), 280px"
@@ -123,6 +157,7 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
             loading="lazy"
             decoding="async"
             onError={handleImageError} 
+            onLoad={handleImageLoad}
           />
         )}
         {hasMultipleImages && hasImage && (
@@ -166,11 +201,11 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
             <>
               <p
                 ref={descriptionRef}
-                className={isDescriptionExpanded ? "is-expanded" : undefined}
+                className={showFullDescription ? "is-full-description" : isDescriptionExpanded ? "is-expanded" : undefined}
               >
                 {description}
               </p>
-              {(isDescriptionClamped || isDescriptionExpanded) && (
+              {!showFullDescription && (isDescriptionClamped || isDescriptionExpanded) && (
                 <button
                   type="button"
                   className="product-description-toggle"
@@ -189,7 +224,7 @@ function ProductCard({ product, quantity, onAdd, formatPrice }) {
           <button 
             type="button" 
             onClick={handleAdd}
-            className={justAdded ? "added" : ""}
+            className={`${isChristmasSeason() ? "christmas-add-button" : ""} ${justAdded ? "added" : ""}`.trim()}
           >
             {justAdded ? <Check size={17} /> : <Plus size={17} />}
             {justAdded ? "Agregado" : quantity > 0 ? `Agregar (${quantity})` : "Agregar"}

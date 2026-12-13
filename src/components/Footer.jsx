@@ -1,4 +1,4 @@
-import { Clock, Instagram, MapPin, MessageCircle } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { INSTAGRAM_URL, WHATSAPP_URL } from "../config.js";
 import BrandMark from "./BrandMark.jsx";
@@ -39,13 +39,11 @@ function Footer() {
       </div>
 
       <div className="footer-links">
-        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-          <Instagram size={17} />
-          Instagram
+        <a className="footer-social-link footer-social-link--instagram" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
+          <span className="footer-social-icon footer-social-icon--instagram" aria-hidden="true" />
         </a>
-        <a href={`${WHATSAPP_URL}?text=Hola%20Flor%20de%20postre%2C%20les%20queria%20consultar%20por..`} target="_blank" rel="noreferrer">
-          <MessageCircle size={17} />
-          WhatsApp
+        <a className="footer-social-link footer-social-link--whatsapp" href={`${WHATSAPP_URL}?text=Hola%20Flor%20de%20postre%2C%20les%20queria%20consultar%20por..`} target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp">
+          <span className="footer-social-icon footer-social-icon--whatsapp" aria-hidden="true" />
         </a>
       </div>
 
