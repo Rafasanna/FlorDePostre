@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { CalendarDays, MessageCircle, ShoppingBag, Sparkle } from "lucide-react";
 import { postresBase } from "../data/postresData.js";
 import { WHATSAPP_URL } from "../config.js";
@@ -219,7 +219,6 @@ function PostresSection({ postres = postresBase, formatPrice, onAddToCart, isPri
   const [neededDate, setNeededDate] = useState("");
   const [selectedSizeId, setSelectedSizeId] = useState("");
   const { postreId } = useParams();
-  const navigate = useNavigate();
   const selectedPostre = useMemo(
     () => postres.find((postre) => postre.id === postreId),
     [postreId, postres]
@@ -270,9 +269,7 @@ function PostresSection({ postres = postresBase, formatPrice, onAddToCart, isPri
     }
 
     return (
-      <section className="section page-section reveal-fade" id="postres" ref={sectionRef}>
-        <BackLink onClick={() => navigate("/postres")} label="Volver a postres" />
-
+      <section className="section page-section reveal-fade postre-detail-page" id="postres" ref={sectionRef}>
         <article className="postre-detail">
           <div className={getProductImages(selectedPostre).length > 0 ? "postre-detail-media" : "postre-detail-media placeholder"}>
             <PostreGallery postre={selectedPostre} />
@@ -365,16 +362,19 @@ function PostresSection({ postres = postresBase, formatPrice, onAddToCart, isPri
   }
 
   return (
-    <section className="section page-section reveal-fade" id="postres" ref={sectionRef}>
+    <section className="section page-section reveal-fade postres-listing" id="postres" ref={sectionRef}>
       <div className="section-heading">
         <span>Postres por encargue</span>
         <h2>Los clásicos que nunca fallan</h2>
         <p>
           Elegí tu postre favorito, seleccioná el tamaño y reservalo para tu próxima fecha especial.
         </p>
-        <p>
-          Tené en cuenta que no todos los postres rinden igual. Por ejemplo, aquellos que tienen cremas o chocolate, son más rendidores que un postre liviano como un tiramisú o una tarta frutal. Nuestro cálculo es estimado, cortando porciones chicas. Por eso, te sugerimos siempre avisarnos la cantidad de comensales para que podamos asesorarte y elegir el tamaño correcto para vos.
-        </p>
+        <details className="postres-size-info">
+          <summary>¿Cómo elegir el tamaño?</summary>
+          <p>
+            No todos los postres rinden igual: los de crema o chocolate suelen rendir más que un tiramisú o una tarta frutal. Las porciones son estimadas y chicas. Contanos cuántas personas son para ayudarte a elegir el tamaño correcto.
+          </p>
+        </details>
         <BackLink to="/" label="Volver al inicio" />
       </div>
 

@@ -62,6 +62,7 @@
   color: var(--xmas-wine);
   font-size: 0.95rem;
   line-height: 1.5;
+  max-width: none;
 }
 
 .xmas-card__text span {
@@ -123,6 +124,7 @@
 .club-banner {
   max-width: 1180px;
   margin: 0 auto;
+  scroll-margin-top: calc(var(--header-height, 90px) + 16px);
   padding: clamp(36px, 6vw, 72px) clamp(18px, 4vw, 24px);
 }
 
@@ -294,6 +296,18 @@
   .xmas-card__paper {
     padding: 18px 18px 20px;
     text-align: center;
+  }
+
+  .xmas-card .xmas-card__text {
+    text-align: center;
+  }
+
+  .xmas-card__text span:not(.xmas-card__separator) {
+    display: block;
+  }
+
+  .xmas-card__separator {
+    display: none;
   }
 
   .xmas-card__actions {

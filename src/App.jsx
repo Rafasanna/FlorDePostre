@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, useEffect } from "react";
+import { useCallback, useMemo, useState, useEffect, useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
 import { Analytics } from "@vercel/analytics/react";
@@ -28,6 +28,7 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import CampaignBanner from "./components/CampaignBanner.jsx";
 import MobileMenuDrawer from "./components/MobileMenuDrawer.jsx";
+import BackLink from "./components/BackLink.jsx";
 import DailyMenuSection from "./components/DailyMenuSection.jsx";
 import PostresSection from "./components/PostresSection.jsx";
 import TortasSection from "./components/TortasSection.jsx";
@@ -246,7 +247,7 @@ function App() {
   );
   const [sheetsNotice, setSheetsNotice] = useState("");
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const campaignsWithSpecials = useMemo(
     () => withSpecialProducts(campaignsData, specialProducts),
     [campaignsData, specialProducts]
@@ -345,9 +346,17 @@ function App() {
     [postresConfig, postresProducts, postresTamanos]
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== "/" || hash !== "#flor-de-club") return undefined;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById("flor-de-club")?.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
 
   useEffect(() => {
     if (!shouldScrollToMenu || pathname !== "/") return;
@@ -712,6 +721,10 @@ function App() {
         onOpenDailyMenu={goToMenu}
         itemCount={itemCount}
       />
+
+      {normalizedPathname.startsWith("/postres/") && (
+        <BackLink to="/postres" label="Volver a postres" className="postre-detail-back" />
+      )}
 
       <main>
         <div className="page-transition" key={pathname}>

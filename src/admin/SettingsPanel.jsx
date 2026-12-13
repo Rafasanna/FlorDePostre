@@ -49,7 +49,11 @@ export default function SettingsPanel({ catalog, service, onSaved, kind }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [saveFeedback, setSaveFeedback] = useState(null);
+  const [openCampaignId, setOpenCampaignId] = useState(null);
   const savedCampaigns = useMemo(() => new Map(catalog.campaigns.map((item) => { const campaign = makeCampaignDraft(item); return [campaign.id, campaign]; })), [catalog.campaigns]);
+  const orderedCampaigns = draft.campaigns
+    .map((campaign, index) => ({ campaign, index }))
+    .sort((a, b) => Number(b.campaign.active) - Number(a.campaign.active));
   const set = (next) => setDraft(next);
   const changeCake = (group, index, field, value) => {
     setDraft((previous) => {
@@ -99,6 +103,18 @@ export default function SettingsPanel({ catalog, service, onSaved, kind }) {
     setSaveFeedback(null);
     setDraft((previous) => { const next = structuredClone(previous); next.campaigns[index].colors[color] = value; return next; });
   };
+  const addCampaign = () => {
+    const id = newId("campana");
+    setDraft((previous) => ({
+      ...previous,
+      campaigns: [...previous.campaigns, {
+        id, evento: "", titulo: "", bannerText: "", descripcion: "", decoracion: "", notas: "",
+        active: false, activa: false, fechaInicio: null, fechaFin: null,
+        colors: { fondo: "#faeeee", texto: "#392a2f", acento: "#b76575", badge: "#fff6f3" },
+      }],
+    }));
+    setOpenCampaignId(id);
+  };
   const changeOption = (index, field, value) => setDraft((previous) => {
     const next = structuredClone(previous); next.rules.cakePriceOptions[index][field] = value; return next;
   });
@@ -137,8 +153,8 @@ export default function SettingsPanel({ catalog, service, onSaved, kind }) {
   return <div className="a-settings-panel">
     <div className="a-page-title"><div>
       <span className="a-eyebrow">CONFIGURACIÓN DEL CATÁLOGO</span>
-      <h1>{kind === "cakes" ? "Tortas personalizadas" : kind === "sizes" ? "Tamaños de postres" : kind === "breakfast" ? "Desayunos a domicilio" : "Campañas y banners"}</h1>
-      <p>{kind === "cakes" ? "Editá opciones, disponibilidad y precios del configurador." : kind === "sizes" ? "Estos tamaños se usan al configurar el precio de cada postre." : kind === "breakfast" ? "Actualizá el precio de la propuesta estándar que se muestra en la web." : "Editá la franja que aparece debajo del menú en la página de inicio."}</p>
+      <h1>{kind === "cakes" ? "Tortas personalizadas" : kind === "sizes" ? "Tamaños de postres" : kind === "breakfast" ? "Desayunos a domicilio" : "Campañas"}</h1>
+      <p>{kind === "cakes" ? "Editá opciones, disponibilidad y precios del configurador." : kind === "sizes" ? "Estos tamaños se usan al configurar el precio de cada postre." : kind === "breakfast" ? "Actualizá el precio de la propuesta estándar que se muestra en la web." : "Editá la barra que aparece arriba del inicio de la tienda."}</p>
     </div>{kind !== "campaigns" && <button className="a-btn" type="button" onClick={() => save()} disabled={saving || !service.writesEnabled}><Save size={16}/>{saving ? "Guardando…" : "Guardar cambios"}</button>}</div>
     {error && kind !== "campaigns" && <p className="a-notice a-error" role="alert">{error}</p>}
     {kind === "cakes" && <>
@@ -185,16 +201,20 @@ export default function SettingsPanel({ catalog, service, onSaved, kind }) {
         <SettingField label="Notas"><input value={size.notes} onChange={(e) => changeSize(index, "notes", e.target.value)}/></SettingField>
       </article>)}
     </section>}
-    {kind === "campaigns" && <section className="a-card a-setting-section a-campaign-section"><div className="a-section-head"><div><h2>Campañas</h2><p>La campaña activada aparece como una barra con texto en movimiento arriba de todo, solo en el inicio y durante las fechas indicadas. Los cambios se publican al guardar.</p></div><button className="a-btn a-secondary" type="button" onClick={() => set({ ...draft, campaigns: [...draft.campaigns, { id: newId("campana"), evento: "", titulo: "", bannerText: "", descripcion: "", decoracion: "", notas: "", active: false, activa: false, fechaInicio: null, fechaFin: null, colors: { fondo: "#faeeee", texto: "#392a2f", acento: "#b76575", badge: "#fff6f3" } }] })}><Plus size={15}/> Agregar campaña</button></div>
-      {draft.campaigns.map((campaign, index) => {
+    {kind === "campaigns" && <section className="a-card a-setting-section a-campaign-section" aria-label="Listado de campañas"><div className="a-section-head"><p>La activa aparece primero. Tocá una tarjeta para editarla.</p><button className="a-btn a-secondary" type="button" onClick={addCampaign}><Plus size={15}/> Agregar campaña</button></div>
+      {orderedCampaigns.map(({ campaign, index }, displayIndex) => {
         const savedCampaign = savedCampaigns.get(campaign.id);
         const hasChanges = !savedCampaign || JSON.stringify(campaign) !== JSON.stringify(savedCampaign);
         const status = campaignStatus(campaign, hasChanges);
-        return <article className="a-campaign-card" key={campaign.id} aria-labelledby={`campaign-heading-${campaign.id}`}>
-          <div className="a-campaign-heading">
-            <div><span className="a-campaign-number">Campaña {index + 1}</span><h3 id={`campaign-heading-${campaign.id}`}>{campaign.titulo || "Campaña nueva"}</h3></div>
-            <div className="a-campaign-badges"><span className={`a-campaign-status a-campaign-status-${status.kind}`}>{status.label}</span>{hasChanges && <span className="a-campaign-status a-campaign-status-unsaved">Sin guardar</span>}</div>
-          </div>
+        const expanded = openCampaignId === campaign.id;
+        return <article className={`a-campaign-card ${campaign.active ? "a-campaign-card-active" : ""}`} key={campaign.id} aria-labelledby={`campaign-heading-${campaign.id}`}>
+          <button className="a-campaign-summary" type="button" aria-expanded={expanded} onClick={() => setOpenCampaignId(expanded ? null : campaign.id)}>
+            <span className="a-campaign-swatch" style={{ background: campaign.colors.fondo, color: campaign.colors.texto }} aria-hidden="true">✿</span>
+            <span className="a-campaign-identity"><span className="a-campaign-number">Campaña {displayIndex + 1}</span><span className="a-campaign-title" id={`campaign-heading-${campaign.id}`}>{campaign.titulo || "Campaña nueva"}</span><span className="a-campaign-dates">{campaign.fechaInicio || campaign.fechaFin ? [campaign.fechaInicio, campaign.fechaFin].filter(Boolean).join(" — ") : "Sin fechas"}</span></span>
+            <span className="a-campaign-badges"><span className={`a-campaign-status a-campaign-status-${status.kind}`}>{status.label}</span>{hasChanges && <span className="a-campaign-status a-campaign-status-unsaved">Sin guardar</span>}</span>
+            <span className={`a-campaign-chevron ${expanded ? "is-open" : ""}`} aria-hidden="true">⌄</span>
+          </button>
+          {expanded && <div className="a-campaign-editor" id={`campaign-editor-${campaign.id}`}>
           <div className="a-campaign-preview"><span className="a-campaign-preview-label">Así se vería la barra en la tienda</span><div inert><CampaignBanner preview campaign={{ ...campaign, bannerText: campaign.bannerText || "Escribí el texto de la barra ✨" }} /></div></div>
           <div className="a-campaign-fields"><h4>Lo que aparece en la barra</h4><p>Escribí el texto tal cual querés que se vea. Podés usar emojis (en Mac: Control + Cmd + Espacio; en el celular, desde el teclado). Vas a ver los cambios arriba antes de guardar.</p>
             <SettingField label="Texto de la barra"><input maxLength={500} placeholder="🎄 Menú navideño: dulce y salado para compartir" value={campaign.bannerText || campaign.descripcion} onChange={(e) => changeCampaign(index, "bannerText", e.target.value)}/></SettingField>
@@ -210,6 +230,7 @@ export default function SettingsPanel({ catalog, service, onSaved, kind }) {
           {(hasChanges || saveFeedback?.campaignId === campaign.id) && <div className="a-campaign-actions">
             {saveFeedback?.campaignId === campaign.id ? <span className={saveFeedback.kind === "error" ? "a-error" : "a-campaign-saved"} role={saveFeedback.kind === "error" ? "alert" : undefined}>{saveFeedback.message}</span> : <span>Estos cambios todavía no aparecen en la tienda.</span>}
             {hasChanges && <button className="a-btn" type="button" onClick={() => save(campaign.id)} disabled={saving || !service.writesEnabled}><Save size={16}/>{saving ? "Guardando…" : "Guardar cambios"}</button>}
+          </div>}
           </div>}
         </article>;
       })}

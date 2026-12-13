@@ -68,7 +68,7 @@ function ChristmasBanner({ onOpenMenu }) {
       <div className="xmas-card__paper" style={{ clipPath: tornEdge }}>
         <h2 className="xmas-card__title" id="xmas-card-title">Pedidos navideños abiertos</h2>
         <p className="xmas-card__text">
-          <span>Navidad hasta el <strong>martes 22</strong></span> · <span>Año Nuevo hasta el <strong>martes 29</strong></span>
+          <span>Navidad hasta el <strong>martes 22</strong></span><span className="xmas-card__separator" aria-hidden="true"> · </span><span>Año Nuevo hasta el <strong>martes 29</strong></span>
         </p>
         <div className="xmas-card__actions">
           <a className="xmas-card__cta" href={whatsappHref} rel="noopener noreferrer" target="_blank">

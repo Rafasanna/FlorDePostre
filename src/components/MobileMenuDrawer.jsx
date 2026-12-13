@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { X, ChevronRight } from "lucide-react";
 import BrandMark from "./BrandMark.jsx";
+import { FLOR_DE_CLUB } from "../config.js";
 
 function MobileMenuDrawer({ isOpen, onClose }) {
   useEffect(() => {
@@ -42,6 +43,7 @@ function MobileMenuDrawer({ isOpen, onClose }) {
     { label: "Nuestro Catering", to: "/catering" },
     { label: "Tortas Personalizadas", to: "/tortas-personalizadas" },
     { label: "Postres", to: "/postres" },
+    ...(FLOR_DE_CLUB.active ? [{ label: "Flor de Club", to: "/#flor-de-club" }] : []),
     { label: "Desayunos", to: "/desayunos" },
     { label: "Sobre Flor de Postre", to: "/sobre" }
   ];
