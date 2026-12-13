@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { INSTAGRAM_URL } from "../config.js";
+import { INSTAGRAM_URL, isChristmasSeason } from "../config.js";
+import { XmasBow, XmasTrees } from "./XmasDecor.jsx";
 import BrandMark from "./BrandMark.jsx";
 import { isSummerSeason } from "../../shared/summer.js";
 
@@ -76,6 +77,7 @@ function Hero({ seasonalSlot = null }) {
         <div className="hero-copy">
           <div className="hero-intro">
             <span className="eyebrow">Menú </span>
+            {isChristmasSeason() && <XmasTrees className="xmas-hero-trees" />}
             <h1>Flor de Postre</h1>
             <p>
               {isSummerSeason()
@@ -137,6 +139,7 @@ function Hero({ seasonalSlot = null }) {
             <BrandMark variant="circle" />
             <span>@flordepostre.ok</span>
           </a>
+          {isChristmasSeason() && <XmasBow className="hero-xmas-bow" />}
         </div>
       </div>
     </header>
