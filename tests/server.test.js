@@ -11,6 +11,7 @@ import {
   sessionCookie,
   hashToken,
   assertConfigured,
+  assertOrigin,
   cookieName,
 } from "../server/security.js";
 import {
@@ -157,6 +158,37 @@ test("Vercel local permite origen HTTP de desarrollo; Preview mantiene cookie Se
   assert.doesNotThrow(() => assertConfigured(preview));
   assert.equal(cookieName(preview), "__Host-fdp_admin");
   assert.match(sessionCookie("abc", preview), /; Secure/);
+});
+test("ambos dominios públicos pueden iniciar sesión sin admitir otros orígenes", () => {
+  const production = {
+    APP_ORIGIN: "https://flordepostre.com.ar",
+    NODE_ENV: "production",
+  };
+  const requestFrom = (origin, site = "same-origin") => ({
+    headers: {
+      origin,
+      "sec-fetch-site": site,
+      "content-type": "application/json",
+    },
+  });
+  assert.doesNotThrow(() =>
+    assertOrigin(requestFrom("https://www.flordepostre.com.ar"), production),
+  );
+  assert.doesNotThrow(() =>
+    assertOrigin(requestFrom(production.APP_ORIGIN), {
+      ...production,
+      APP_ORIGIN: "https://www.flordepostre.com.ar",
+    }),
+  );
+  assert.throws(() =>
+    assertOrigin(requestFrom("https://otro.ejemplo"), production),
+  );
+  assert.throws(() =>
+    assertOrigin(
+      requestFrom("https://www.flordepostre.com.ar", "cross-site"),
+      production,
+    ),
+  );
 });
 test("origen, CSRF, modo solo lectura y revisión se verifican en servidor", async () => {
   const c = await readCatalog(sql),

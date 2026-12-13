@@ -29,7 +29,16 @@ export function assertConfigured(env) {
     fail(503, "Administración sin configurar.");
 }
 export function assertOrigin(req, env) {
-  if (req.headers.origin !== new URL(env.APP_ORIGIN).origin)
+  const configuredOrigin = new URL(env.APP_ORIGIN).origin;
+  const publicOrigins = [
+    "https://flordepostre.com.ar",
+    "https://www.flordepostre.com.ar",
+  ];
+  const allowed =
+    req.headers.origin === configuredOrigin ||
+    (publicOrigins.includes(configuredOrigin) &&
+      publicOrigins.includes(req.headers.origin));
+  if (!allowed)
     fail(403, "Origen no autorizado.");
   if (req.headers["sec-fetch-site"] === "cross-site")
     fail(403, "Origen no autorizado.");
