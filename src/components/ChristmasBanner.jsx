@@ -57,41 +57,43 @@ function ChristmasPattern() {
   );
 }
 
-// Compact Christmas card shown inside the hero, so the menu stays right below the start of the page.
+// Seasonal card between the home hero and the daily menu.
 function ChristmasBanner({ onOpenMenu }) {
   if (!isChristmasSeason()) return null;
   const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(CHRISTMAS_SEASON.whatsappMessage)}`;
 
   return (
-    <aside className="xmas-card" aria-labelledby="xmas-card-title">
-      <ChristmasPattern />
-      <div className="xmas-card__paper" style={{ clipPath: tornEdge }}>
-        <h2 className="xmas-card__title" id="xmas-card-title">Pedidos navideños abiertos</h2>
-        <p className="xmas-card__text">
-          <span>Navidad hasta el <strong>martes 22</strong></span><span className="xmas-card__separator" aria-hidden="true"> · </span><span>Año Nuevo hasta el <strong>martes 29</strong></span>
-        </p>
-        <div className="xmas-card__actions">
-          <a className="xmas-card__cta" href={whatsappHref} rel="noopener noreferrer" target="_blank">
-            Agendá tu pedido
-          </a>
-          {onOpenMenu && (
-            <button className="xmas-card__link" type="button" onClick={onOpenMenu}>
-              Ver menú navideño
-            </button>
-          )}
+    <div className="xmas-banner-section">
+      <aside className="xmas-card" aria-labelledby="xmas-card-title">
+        <ChristmasPattern />
+        <div className="xmas-card__paper" style={{ clipPath: tornEdge }}>
+          <h2 className="xmas-card__title" id="xmas-card-title">Pedidos navideños abiertos</h2>
+          <p className="xmas-card__text">
+            <span>Navidad hasta el <strong>martes 22</strong></span><span className="xmas-card__separator" aria-hidden="true"> · </span><span>Año Nuevo hasta el <strong>martes 29</strong></span>
+          </p>
+          <div className="xmas-card__actions">
+            <a className="xmas-card__cta" href={whatsappHref} rel="noopener noreferrer" target="_blank">
+              Agendá tu pedido
+            </a>
+            {onOpenMenu && (
+              <button className="xmas-card__link" type="button" onClick={onOpenMenu}>
+                Ver menú navideño
+              </button>
+            )}
+          </div>
         </div>
-      </div>
-      <img
-        className="xmas-card__cookie"
-        src="/images/navidad/galletita.webp"
-        alt=""
-        aria-hidden="true"
-        width="222"
-        height="300"
-        loading="lazy"
-        decoding="async"
-      />
-    </aside>
+        <img
+          className="xmas-card__cookie"
+          src="/images/navidad/galletita.webp"
+          alt=""
+          aria-hidden="true"
+          width="222"
+          height="300"
+          loading="lazy"
+          decoding="async"
+        />
+      </aside>
+    </div>
   );
 }
 
